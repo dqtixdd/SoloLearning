@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/progression/progression-manifest.schema.json",
+  "schemaVersion": "1.0.0",
+  "ruleSetVersion": "2026.05.mvp.1",
+  "contentVersion": "dotnet-angular-2026.05.mvp.1",
+  "effectiveFrom": "2026-05-02T00:00:00Z",
+  "files": {
+    "paths": "paths.json",
+    "missions": "missions.json",
+    "rewards": "rewards.json",
+    "xpRules": "xp-rules.json",
+    "rankRules": "rank-rules.json",
+    "skills": "skills.json",
+    "challengeGates": "challenge-gates.json",
+    "streakRules": "streak-rules.json"
+  }
+}

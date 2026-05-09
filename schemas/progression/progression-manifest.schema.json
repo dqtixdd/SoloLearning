@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "ruleSetVersion", "contentVersion", "effectiveFrom", "files"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "ruleSetVersion": { "type": "string" },
+    "contentVersion": { "type": "string" },
+    "effectiveFrom": { "type": "string", "format": "date-time" },
+    "files": {
+      "type": "object",
+      "required": ["paths", "missions", "rewards", "xpRules", "rankRules", "skills", "challengeGates", "streakRules"],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

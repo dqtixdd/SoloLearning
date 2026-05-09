@@ -1,0 +1,11 @@
+# Local machine paths
+local.properties
+
+# Gradle/Android build output
+.gradle/
+build/
+app/build/
+
+# IDE files
+.idea/
+*.iml

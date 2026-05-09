@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Software Edu App — Phase 2 Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#onboarding" aria-label="Open onboarding"><span class="brand-mark">⚔</span><span>Code Quest</span></a>
+    <nav aria-label="Prototype screens">
+      <a href="#onboarding">Path</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#mission">Mission</a>
+      <a href="#reward">Reward</a>
+      <a href="#remediation">Retry</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="onboarding" class="screen hero-screen">
+      <div class="hero-copy">
+        <p class="eyebrow">Full-stack hunter path</p>
+        <h1>Level up from C# basics to Angular missions.</h1>
+        <p class="lede">A friendly daily loop: pick one mission, prove the learning, earn XP, unlock real software skills.</p>
+        <div class="cta-row">
+          <a class="button primary" href="#dashboard">Select C#/.NET + Angular</a>
+          <a class="button ghost" href="#mission">Preview first mission</a>
+        </div>
+      </div>
+      <aside class="path-card selected">
+        <div class="card-orbit"><span>🛡️</span></div>
+        <h2>Backend-to-Frontend Initiate</h2>
+        <p>Build a tiny API, connect Angular, and earn verified progression.</p>
+        <ul class="check-list">
+          <li>C# fundamentals</li>
+          <li>.NET Web API</li>
+          <li>Angular dashboard</li>
+          <li>Debugging & tests</li>
+        </ul>
+        <div class="pill-row"><span class="pill">Beginner-safe</span><span class="pill">10 min/day</span></div>
+      </aside>
+    </section>
+
+    <section id="dashboard" class="screen dashboard-grid">
+      <article class="panel profile-panel">
+        <div class="rank-badge">E</div>
+        <p class="eyebrow">Rank E Candidate</p>
+        <h2>Level 2 · 240 XP</h2>
+        <div class="xp-bar" aria-label="240 of 500 XP"><span style="width:48%"></span></div>
+        <div class="stat-row">
+          <span><strong>4</strong> day streak</span>
+          <span><strong>2</strong> skills</span>
+          <span><strong>1</strong> mission today</span>
+        </div>
+      </article>
+
+      <article class="panel next-action">
+        <p class="eyebrow">Next best action</p>
+        <h2>Complete your first Web API checkpoint</h2>
+        <p>Show you understand controllers, routes, and a simple response shape.</p>
+        <div class="mission-meta"><span>⚡ 120 XP</span><span>⏱ 12 min</span><span>✅ manual_dev_seed</span></div>
+        <a class="button primary" href="#mission">Start mission</a>
+      </article>
+
+      <article class="panel mission-stack">
+        <h3>Daily missions</h3>
+        <a class="mission-card active" href="#mission"><span>01</span><div><strong>Return your first API response</strong><small>Available · C#/.NET</small></div><b>120 XP</b></a>
+        <div class="mission-card locked"><span>02</span><div><strong>Bind Angular to live progress</strong><small>Unlock after mission 01</small></div><b>180 XP</b></div>
+        <div class="mission-card locked"><span>⚔</span><div><strong>Rank E Gate</strong><small>Locked · complete 3 missions</small></div><b>Gate</b></div>
+      </article>
+
+      <article class="panel rewards-feed">
+        <h3>Recent rewards</h3>
+        <ol>
+          <li><span>+80 XP</span> Selected learning path</li>
+          <li><span>Skill</span> Code Fluency I unlocked</li>
+          <li><span>Streak</span> Day 4 continued</li>
+        </ol>
+      </article>
+    </section>
+
+    <section id="mission" class="screen mission-layout">
+      <article class="panel mission-detail">
+        <a class="back-link" href="#dashboard">← Dashboard</a>
+        <p class="eyebrow">Mission 01 · C#/.NET</p>
+        <h2>Return your first API response</h2>
+        <p>Create or inspect a seeded endpoint that returns your learner progress summary. Completion is demo-verified by the backend, not by passive viewing.</p>
+        <div class="objective-list">
+          <label><input type="checkbox" checked /> Read the response DTO shape</label>
+          <label><input type="checkbox" checked /> Identify level, XP, rank, and active missions</label>
+          <label><input type="checkbox" /> Trigger verified completion</label>
+        </div>
+        <div class="callout soft"><strong>Why this matters:</strong> every Angular dashboard depends on clean, predictable API contracts.</div>
+      </article>
+      <aside class="panel completion-panel">
+        <h3>Reward preview</h3>
+        <div class="reward-token">+120 XP</div>
+        <p>May unlock <strong>API Foundations I</strong> and push Level 2 toward Level 3.</p>
+        <a class="button primary wide" href="#reward">Complete verified mission</a>
+        <small>Uses clientRequestId for safe retries.</small>
+      </aside>
+    </section>
+
+    <section id="reward" class="screen reward-screen">
+      <article class="reward-modal">
+        <div class="burst">✨</div>
+        <p class="eyebrow">Verified reward</p>
+        <h2>Mission complete! +120 XP</h2>
+        <div class="xp-bar big"><span style="width:72%"></span></div>
+        <p>You unlocked <strong>API Foundations I</strong>. Nice—your dashboard can now show real progress from a backend result.</p>
+        <div class="cta-row center"><a class="button primary" href="#dashboard">Continue</a><a class="button ghost" href="#mission">View details</a></div>
+      </article>
+    </section>
+
+    <section id="remediation" class="screen remediation-layout">
+      <article class="panel">
+        <p class="eyebrow">Friendly retry state</p>
+        <h2>Almost there — one check needs another pass.</h2>
+        <p>No lost progress. Review these small steps, then retry when you're ready.</p>
+        <ul class="remediation-list">
+          <li><strong>Review routes:</strong> make sure the endpoint path matches the contract.</li>
+          <li><strong>Check response shape:</strong> profile, rank, XP, and missions should be present.</li>
+          <li><strong>Retry safely:</strong> duplicate completions refresh state instead of double-awarding XP.</li>
+        </ul>
+        <a class="button primary" href="#mission">Try mission again</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

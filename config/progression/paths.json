@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/progression/paths.schema.json",
+  "schemaVersion": "1.0.0",
+  "ruleSetVersion": "2026.05.mvp.1",
+  "contentVersion": "dotnet-angular-2026.05.mvp.1",
+  "paths": [
+    {
+      "id": "fullstack-dotnet-angular",
+      "slug": "fullstack-dotnet-angular",
+      "title": "C#/.NET + Angular Full-Stack Path",
+      "subtitle": "Start your backend-to-frontend adventure.",
+      "outcome": "Build and ship a small full-stack learning app with ASP.NET Core and Angular.",
+      "difficulty": "beginner",
+      "status": "active",
+      "estimatedWeeks": 8,
+      "gateBehaviorDefault": "strict_blocker",
+      "ranks": [
+        {
+          "id": "rank-e-onboarding",
+          "label": "Rank E — First Steps",
+          "goal": "Set up the mental model for APIs, C#, and Angular dashboards.",
+          "order": 1,
+          "minimumXp": 0,
+          "modules": [
+            { "id": "module-orientation", "title": "Orientation", "kind": "onboarding", "order": 1 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/progression/xp-rules.schema.json",
+  "schemaVersion": "1.0.0",
+  "ruleSetVersion": "2026.05.mvp.1",
+  "contentVersion": "dotnet-angular-2026.05.mvp.1",
+  "completionXpCapPerMission": 100,
+  "duplicateCompletionBehavior": "same_client_request_id_replays_different_id_rejects"
+}

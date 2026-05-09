@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "ruleSetVersion", "contentVersion", "gates"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": "1.0.0" },
+    "ruleSetVersion": { "type": "string", "minLength": 1 },
+    "contentVersion": { "type": "string", "minLength": 1 },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "pathId", "rankId", "requiredXp", "behavior"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "pathId": { "type": "string", "minLength": 1 },
+          "rankId": { "type": "string", "minLength": 1 },
+          "moduleId": { "type": "string", "minLength": 1 },
+          "requiredXp": { "type": "integer", "minimum": 0 },
+          "behavior": { "enum": ["strict_blocker", "soft_recommendation"] }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

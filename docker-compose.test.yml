@@ -1,0 +1,33 @@
+services:
+  backend-api:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - dotnet-nuget-cache:/root/.nuget/packages
+    environment:
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+      ConnectionStrings__ProgressionDb: Data Source=/tmp/software-edu-progress-test.db
+      ProgressionConfig__RootPath: /workspace/config/progression
+      ProgressionConfig__EnvironmentName: Development
+    command: >
+      bash -lc "rm -f /tmp/software-edu-progress-test.db &&
+      dotnet restore backend/SoftwareEdu.Api/SoftwareEdu.Api.csproj &&
+      dotnet run --no-restore --project backend/SoftwareEdu.Api/SoftwareEdu.Api.csproj"
+    ports:
+      - "5088:8080"
+
+  backend-test:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - dotnet-nuget-cache:/root/.nuget/packages
+    environment:
+      ConnectionStrings__ProgressionDb: Data Source=/tmp/software-edu-progress-test.db
+      ProgressionConfig__RootPath: /workspace/config/progression
+      ProgressionConfig__EnvironmentName: Development
+    command: bash
+
+volumes:
+  dotnet-nuget-cache:

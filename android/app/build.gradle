@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.softwareedu.mobile'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.softwareedu.mobile'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+        buildConfigField 'String', 'PROGRESSION_API_BASE_URL', '"http://10.0.2.2:5166"'
+        // Phone-test APKs default to instant demo mode because 10.0.2.2 only reaches a host
+        // backend from an emulator. Set false for backend-connected emulator/device builds.
+        buildConfigField 'boolean', 'OFFLINE_DEMO_MODE', 'true'
+    }
+
+    buildFeatures { buildConfig true }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/progression/rank-rules.schema.json",
+  "schemaVersion": "1.0.0",
+  "ruleSetVersion": "2026.05.mvp.1",
+  "contentVersion": "dotnet-angular-2026.05.mvp.1",
+  "levels": [
+    { "level": 1, "totalXpRequired": 0, "xpToNextLevel": 100 },
+    { "level": 2, "totalXpRequired": 100, "xpToNextLevel": 150 }
+  ]
+}

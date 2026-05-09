@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/progression/skills.schema.json",
+  "schemaVersion": "1.0.0",
+  "ruleSetVersion": "2026.05.mvp.1",
+  "contentVersion": "dotnet-angular-2026.05.mvp.1",
+  "skills": [
+    { "id": "skill-dotnet-api-basics", "label": ".NET API Basics", "category": "dotnet_api", "unlockPoints": 1 }
+  ]
+}

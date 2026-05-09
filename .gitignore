@@ -1,0 +1,54 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.iml
+
+# Dependencies
+node_modules/
+.venv/
+
+# Build outputs
+bin/
+obj/
+build/
+dist/
+.gradle/
+coverage/
+*.log
+
+# Local machine / secrets
+.env
+.env.*
+!.env.example
+local.properties
+*.keystore
+*.jks
+
+# OpenClaw / agent-private workspace state (not application source)
+.openclaw/
+.grapuco/
+.learnings/
+/app/
+/dashboard-ui/
+memory/
+state/
+skills/
+backups/
+attachments/
+MEMORY.md
+DREAMS.md
+HEARTBEAT.md
+IDENTITY.md
+SOUL.md
+USER.md
+TOOLS.md
+AGENTS.md
+WAY_OF_WORKING.md
+LEAD_AGENT_DELEGATION_MAP.md
+MASTERPLAN.md
+
+# Packaged/generated artifacts
+*.zip
+*.apk

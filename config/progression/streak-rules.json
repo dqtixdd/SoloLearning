@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/progression/streak-rules.schema.json",
+  "schemaVersion": "1.0.0",
+  "ruleSetVersion": "2026.05.mvp.1",
+  "contentVersion": "dotnet-angular-2026.05.mvp.1",
+  "meaningfulActionFacts": ["mission.completed"],
+  "graceDays": 0
+}

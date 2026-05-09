@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/progression/rewards.schema.json",
+  "schemaVersion": "1.0.0",
+  "ruleSetVersion": "2026.05.mvp.1",
+  "contentVersion": "dotnet-angular-2026.05.mvp.1",
+  "rewards": [
+    { "id": "reward-first-stack-map", "type": "xp", "label": "+40 XP", "amount": 40, "skillId": "skill-dotnet-api-basics" }
+  ]
+}

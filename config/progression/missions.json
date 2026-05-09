@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schemas/progression/missions.schema.json",
+  "schemaVersion": "1.0.0",
+  "ruleSetVersion": "2026.05.mvp.1",
+  "contentVersion": "dotnet-angular-2026.05.mvp.1",
+  "missions": [
+    {
+      "id": "mission-meet-your-stack",
+      "pathId": "fullstack-dotnet-angular",
+      "rankId": "rank-e-onboarding",
+      "moduleId": "module-orientation",
+      "lessonId": "lesson-stack-map",
+      "exerciseId": "exercise-confirm-stack-map",
+      "title": "Meet Your Full-Stack Toolkit",
+      "summary": "Confirm the roles of ASP.NET Core, C#, TypeScript, and Angular.",
+      "objective": "Identify what each part of the stack does before you start building.",
+      "type": "lesson",
+      "difficulty": "easy",
+      "estimatedMinutes": 8,
+      "requirement": "required",
+      "rewardId": "reward-first-stack-map",
+      "verification": {
+        "method": "manual_dev_seed",
+        "description": "Dev/demo seed verification. In local MVP, the learner can complete this with manualConfirmation=true.",
+        "requiredCheckId": "manual-dev-seed-stack-map"
+      },
+      "instructions": [
+        "Read the short stack overview in the prototype content.",
+        "Say what job the API owns and what job Angular owns.",
+        "Complete the mission with manual_dev_seed confirmation in the demo build."
+      ],
+      "assignOnPathStart": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+namespace SoftwareEdu.Api.Dtos;
+
+public sealed record IdempotencyDto(string ClientRequestId, bool Replay, string Behavior);
+public sealed record AnalyticsEventReceiptDto(string EventName, string EventId, DateTimeOffset EmittedAt);
+public sealed record LearningPathsResponseDto(List<LearningPathSummaryDto> Paths);
+public sealed record LearningPathSummaryDto(string PathId, string Slug, string Title, string Subtitle, string Outcome, string Difficulty, int? EstimatedWeeks, string ContentVersion, List<RankPreviewDto> RankPreview, bool IsRecommended);
+public sealed record RankPreviewDto(string RankId, string Label, string Goal, int Order);
+public sealed record SelectPathRequestDto(string ClientRequestId, string PathId, string SelectionSource, string? SkillLevel);
+public sealed record SelectPathResponseDto(IdempotencyDto Idempotency, LearnerProfileDto Learner, List<MissionSummaryDto> AssignedMissions, List<AnalyticsEventReceiptDto>? EmittedEvents);
+public sealed record DashboardResponseDto(LearnerProfileDto Learner, List<MissionSummaryDto> ActiveMissions, List<object> AvailableGates);
+public sealed record StartMissionRequestDto(string ClientRequestId, string Source);
+public sealed record StartMissionResponseDto(IdempotencyDto Idempotency, MissionDetailDto Mission, List<AnalyticsEventReceiptDto>? EmittedEvents);
+public sealed record CompleteMissionRequestDto(string ClientRequestId, string VerificationMethod, VerificationPayloadDto? VerificationPayload, int? TimeSpentSeconds);
+public sealed record VerificationPayloadDto(bool? ManualConfirmation, string? CheckId, string? QuizAttemptId, string? ExerciseAttemptId);
+public sealed record CompleteMissionResponseDto(IdempotencyDto Idempotency, MissionDetailDto Mission, ProgressSnapshotDto ProgressionBefore, ProgressSnapshotDto ProgressionAfter, int XpAwarded, List<RewardGrantedDto> RewardsGranted, List<SkillProgressDto> SkillsUnlocked, List<SkillProgressDto> SkillsUpgraded, object? RankChanged, object? LevelChanged, object? StreakChanged, List<MissionSummaryDto> NextMissions, NextActionDto? NextAction, List<AnalyticsEventReceiptDto>? EmittedEvents);
+public sealed record LearnerProfileDto(string LearnerId, string DisplayName, string UserTier, bool IsInternal, ActivePathDto? ActivePath, int Level, int CurrentXp, int XpToNextLevel, int TotalXp, RankDto Rank, StreakDto Streak, List<SkillProgressDto> Skills, List<object> Attributes, List<RewardGrantedDto> RecentRewards, NextActionDto? NextAction);
+public sealed record ActivePathDto(string PathId, string Slug, string Title, string CurrentRankId, string? CurrentModuleId, string ContentVersion);
+public sealed record RankDto(string RankId, string Label, int Order, int ProgressPercent);
+public sealed record StreakDto(int CurrentDays, string? LastMeaningfulActionDate, bool GraceAvailable, bool FreezeAvailable);
+public sealed record SkillProgressDto(string SkillId, string Label, string Category, int Level, string Status, int ProgressPoints, List<string> CurriculumRefs);
+public sealed record RewardPreviewDto(string RewardId, string Type, string Label, int? Amount, string? SkillId, string? RankId = null, string? ModuleId = null);
+public sealed record RewardGrantedDto(string RewardId, string Type, string Label, int? Amount, string? SkillId, string? RankId, string? ModuleId, string LearnerRewardId, DateTimeOffset AwardedAt, string SourceType, string SourceId, string RuleVersion);
+public sealed record MissionSummaryDto(string MissionId, string MissionTemplateId, string Title, string Summary, string Type, string Status, string Difficulty, int EstimatedMinutes, string Requirement, List<RewardPreviewDto> RewardPreview, string PathId, string RankId, string? ModuleId, string? LessonId, string? ExerciseId, string ContentVersion, string? AssignedForDate, string? DueDate);
+public sealed record MissionDetailDto(string MissionId, string MissionTemplateId, string Title, string Summary, string Type, string Status, string Difficulty, int EstimatedMinutes, string Requirement, List<RewardPreviewDto> RewardPreview, string PathId, string RankId, string? ModuleId, string? LessonId, string? ExerciseId, string ContentVersion, string? AssignedForDate, string? DueDate, string Objective, List<string> Instructions, List<object> LearningContentRefs, VerificationRuleDto Verification, List<object> Prerequisites, object? Completion);
+public sealed record VerificationRuleDto(string Method, string Description, string? RequiredCheckId);
+public sealed record ProgressSnapshotDto(int Level, int CurrentXp, int XpToNextLevel, int TotalXp, string RankId, string RankLabel, int CurrentStreakDays);
+public sealed record NextActionDto(string Type, string Label, string Route, string? MissionId = null, string? GateId = null);
